@@ -1,7 +1,7 @@
 {
   "id": "pf2e-see-simple-scale-statistics",
-  "title": "pF2e See Simple Scale Statistics",
-  "description": "Allows the GM to see where creatures' stats lie on the Terrible-Low-Moderate-High-Extreme scale.",
+  "title": "pF2e See Simple Scale Statistics (한국어)",
+  "description": "GM이 크리쳐의 수치를 끔찍함-낮음-보통-높음-극단 척도에 맞춰 한눈에 볼 수 있게 해주는 모듈 — 한국어 번역본.",
   "version": "1.8.3",
   "compatibility": {
     "minimum": "13",
@@ -31,15 +31,21 @@
       "name": "简体中文",
       "path": "lang/cn.json",
       "flags": {}
+    },
+    {
+      "lang": "ko",
+      "name": "한국어",
+      "path": "lang/ko.json",
+      "flags": {}
     }
   ],
-  "url": "https://github.com/shemetz/pf2e-see-simple-scale-statistics",
-  "manifest": "https://github.com/shemetz/pf2e-see-simple-scale-statistics/raw/master/module.json",
-  "download": "https://github.com/shemetz/pf2e-see-simple-scale-statistics/archive/master.zip",
-  "readme": "https://github.com/shemetz/pf2e-see-simple-scale-statistics/blob/master/Readme.md",
-  "changelog": "https://github.com/shemetz/pf2e-see-simple-scale-statistics/blob/master/Changelog.md",
-  "license": "https://github.com/shemetz/pf2e-see-simple-scale-statistics/blob/master/License.txt",
-  "bugs": "https://github.com/shemetz/pf2e-see-simple-scale-statistics/issues",
+  "url": "https://github.com/sepi-toolbox/pf2e-see-simple-scale-statistics-ko",
+  "manifest": "https://raw.githubusercontent.com/sepi-toolbox/pf2e-see-simple-scale-statistics-ko/main/module.json",
+  "download": "https://github.com/sepi-toolbox/pf2e-see-simple-scale-statistics-ko/archive/refs/heads/main.zip",
+  "readme": "https://github.com/sepi-toolbox/pf2e-see-simple-scale-statistics-ko/blob/main/Readme.md",
+  "changelog": "https://github.com/sepi-toolbox/pf2e-see-simple-scale-statistics-ko/blob/main/Changelog.md",
+  "license": "https://github.com/sepi-toolbox/pf2e-see-simple-scale-statistics-ko/blob/main/License.txt",
+  "bugs": "https://github.com/sepi-toolbox/pf2e-see-simple-scale-statistics-ko/issues",
   "relationships": {
     "systems": [
       {

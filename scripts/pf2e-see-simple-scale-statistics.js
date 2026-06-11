@@ -561,8 +561,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
       if (scale === 'Extreme' && value >= table['Extreme'] + 3) {
         warnings.push({
           id: `higher-than-extreme-${statistic.id}`,
-          directText: `This creature's ${statistic.name} is much above Extreme (${value} > ${table['Extreme']})`,
-          reasoningQuote: 'This value is outside the bounds given in the Building Creatures rules.',
+          directText: `이 크리쳐의 ${statistic.translatedName || statistic.name}이(가) 극단보다 훨씬 높습니다 (${value} > ${table['Extreme']})`,
+          reasoningQuote: '이 값은 "크리쳐 제작" 규칙의 범위를 벗어납니다.',
           percentThatFailThis: '0.2%',
         })
       }
@@ -575,8 +575,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
         && !(npc.system.traits.value.includes('ooze') && ['ac', 'reflex'].includes(statistic.id))) {
         warnings.push({
           id: `lower-than-terrible-${statistic.id}`,
-          directText: `This creature's ${statistic.name} is much below Terrible (${value} < ${table['Terrible']})`,
-          reasoningQuote: 'This value is outside the bounds given in the Building Creatures rules.',
+          directText: `이 크리쳐의 ${statistic.translatedName || statistic.name}이(가) 끔찍함보다 훨씬 낮습니다 (${value} < ${table['Terrible']})`,
+          reasoningQuote: '이 값은 "크리쳐 제작" 규칙의 범위를 벗어납니다.',
           percentThatFailThis: '1.5%',
         })
       }
@@ -620,8 +620,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     if (attackScale === 'Extreme' && attackBonus >= attackTable['Extreme'] + 2) {
       warnings.push({
         id: `higher-than-extreme-attack`,
-        directText: `This creature's attack "${strike.name}" is much above Extreme (${attackBonus} > ${attackTable['Extreme']})`,
-        reasoningQuote: 'This value is outside the bounds given in the Building Creatures rules.',
+        directText: `이 크리쳐의 공격 "${strike.name}"이(가) 극단보다 훨씬 높습니다 (${attackBonus} > ${attackTable['Extreme']})`,
+        reasoningQuote: '이 값은 "크리쳐 제작" 규칙의 범위를 벗어납니다.',
         percentThatFailThis: '0.1%',
       })
     }
@@ -630,8 +630,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     if (attackScale === 'Terrible' && attackBonus <= attackTable['Terrible'] - 5) {
       warnings.push({
         id: `lower-than-terrible-attack`,
-        directText: `This creature's attack "${strike.name}" is much below Terrible (${attackBonus} < ${attackTable['Terrible']})`,
-        reasoningQuote: 'This value is outside the bounds given in the Building Creatures rules.',
+        directText: `이 크리쳐의 공격 "${strike.name}"이(가) 끔찍함보다 훨씬 낮습니다 (${attackBonus} < ${attackTable['Terrible']})`,
+        reasoningQuote: '이 값은 "크리쳐 제작" 규칙의 범위를 벗어납니다.',
         percentThatFailThis: '0.1%',
       })
     }
@@ -659,12 +659,12 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
       let addition = ''
       if (traitWithout.includes('holy') && !npc.system.details.publication.remaster) {
         if (mode === 'atheist') return
-        addition = ' This pre-Remaster creature should have the trait added now!'
+        addition = ' Remaster 이전 크리쳐이므로 지금 특성을 추가해야 합니다!'
       }
       warnings.push({
         id: `missing-trait-${traitWithout}`,
-        directText: `This creature does not have the ${traitWithout} trait`,
-        reasoningQuote: `Creatures with the ${traitWith} trait always have the ${traitWithout} trait.` + addition,
+        directText: `이 크리쳐에 ${traitWithout} 특성이 없습니다`,
+        reasoningQuote: `${traitWith} 특성을 가진 크리쳐는 항상 ${traitWithout} 특성을 함께 가집니다.` + addition,
         percentThatFailThis: pctFailing,
       })
     }
@@ -676,12 +676,12 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
       let addition = ''
       if (weaknessWithout.includes('holy') && !npc.system.details.publication.remaster) {
         if (mode === 'atheist') return
-        addition = ' This pre-Remaster creature should have the weakness added now!'
+        addition = ' Remaster 이전 크리쳐이므로 지금 약점을 추가해야 합니다!'
       }
       warnings.push({
         id: `missing-weakness-${weaknessWithout}`,
-        directText: `This creature does not have a weakness to ${weaknessWithout}`,
-        reasoningQuote: `Creatures with the ${traitWith} trait tend to have weakness to ${weaknessWithout}.` + addition,
+        directText: `이 크리쳐에 ${weaknessWithout} 약점이 없습니다`,
+        reasoningQuote: `${traitWith} 특성을 가진 크리쳐는 일반적으로 ${weaknessWithout} 약점을 가집니다.` + addition,
         percentThatFailThis: pctFailing,
       })
     }
@@ -691,8 +691,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     if (traits.includes(traitWith) && !resistances.includes(resistanceWithout) && !immunities.includes(resistanceWithout)) {
       warnings.push({
         id: `missing-resistance-${resistanceWithout}`,
-        directText: `This creature does not have a resistance to ${resistanceWithout}`,
-        reasoningQuote: `Creatures with the ${traitWith} trait tend to have resistance to ${resistanceWithout}.`,
+        directText: `이 크리쳐에 ${resistanceWithout} 저항이 없습니다`,
+        reasoningQuote: `${traitWith} 특성을 가진 크리쳐는 일반적으로 ${resistanceWithout} 저항을 가집니다.`,
         percentThatFailThis: pctFailing,
       })
     }
@@ -701,8 +701,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     if (traits.includes(traitWith) && !immunities.includes(immunityWithout)) {
       warnings.push({
         id: `missing-immunity-${immunityWithout}`,
-        directText: `This creature does not have a immunity to ${immunityWithout}`,
-        reasoningQuote: `Creatures with the ${traitWith} trait tend to have immunity to ${immunityWithout}.`,
+        directText: `이 크리쳐에 ${immunityWithout} 면역이 없습니다`,
+        reasoningQuote: `${traitWith} 특성을 가진 크리쳐는 일반적으로 ${immunityWithout} 면역을 가집니다.`,
         percentThatFailThis: pctFailing,
       })
     }
@@ -711,8 +711,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     if (traits.includes(traitWith) && !immunities.includes(immunityWithout) && !resistances.includes(immunityWithout)) {
       warnings.push({
         id: `missing-imm-or-res-${immunityWithout}`,
-        directText: `This creature does not have a immunity or resistance to ${immunityWithout}`,
-        reasoningQuote: `Creatures with the ${traitWith} trait tend to have immunity or resistance to ${immunityWithout}.`,
+        directText: `이 크리쳐에 ${immunityWithout} 면역 또는 저항이 없습니다`,
+        reasoningQuote: `${traitWith} 특성을 가진 크리쳐는 일반적으로 ${immunityWithout} 면역이나 저항을 가집니다.`,
         percentThatFailThis: pctFailing,
       })
     }
@@ -756,8 +756,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
       // e.g. Omox Slime Pool
       warnings.push({
         id: 'ooze-ac-not-terrible',
-        directText: `This ooze has AC that isn't terrible! (terrible would be ${TABLES.AC[level]['Terrible']}).`,
-        reasoningQuote: 'Oozes usually have terrible AC.',
+        directText: `이 점액체의 AC가 끔찍함이 아닙니다! (끔찍함은 ${TABLES.AC[level]['Terrible']} 수준).`,
+        reasoningQuote: '점액체는 보통 끔찍함 수준의 AC를 가집니다.',
         percentThatFailThis: '8%',
       })
     }
@@ -779,8 +779,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
       // e.g. Bone Skipper Swarm, Orchid Mantis Swarm
       warnings.push({
         id: 'swarm-hp-not-low',
-        directText: `This creature has HP that isn't low! (low would be ${TABLES.HP[level]['Low']}).`,
-        reasoningQuote: 'Swarm creatures typically have low HP.',
+        directText: `이 크리쳐의 HP가 낮음 수준이 아닙니다! (낮음은 ${TABLES.HP[level]['Low']} 수준).`,
+        reasoningQuote: '군단(swarm) 크리쳐는 보통 낮음 수준의 HP를 가집니다.',
         percentThatFailThis: '8%',
       })
     }
@@ -797,8 +797,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
   ) {
     warnings.push({
       id: `missing-wood-weaknesses`,
-      directText: `This creature does not have a weakness to fire, slashing, or axes`,
-      reasoningQuote: `Creatures with the wood trait tend to have weakness to fire and axes or slashing.`,
+      directText: `이 크리쳐에 화염, 참격, 도끼 약점이 없습니다`,
+      reasoningQuote: `wood 특성을 가진 크리쳐는 일반적으로 화염 약점과 도끼 또는 참격 약점을 가집니다.`,
       percentThatFailThis: '2%',
     })
   }
@@ -819,8 +819,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     warnings.push(
       {
         id: 'no-high-statistics-at-least-one-low',
-        directText: 'This creature has no high statistics at all (but at least one low).',
-        reasoningQuote: 'Just about all creatures have at least one high value.',
+        directText: '이 크리쳐에는 높음 수준 수치가 전혀 없습니다 (하지만 낮음 수치는 하나 이상 있음).',
+        reasoningQuote: '거의 모든 크리쳐는 높음 수준 수치를 적어도 하나는 가집니다.',
         percentThatFailThis: '3%',
       },
     )
@@ -832,8 +832,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     warnings.push(
       {
         id: 'no-low-statistics-at-all',
-        directText: 'This creature has no low statistics at all.',
-        reasoningQuote: 'Most creatures should have at least one low statistic.',
+        directText: '이 크리쳐에는 낮음 수준 수치가 전혀 없습니다.',
+        reasoningQuote: '대부분의 크리쳐는 낮음 수준 수치를 적어도 하나는 가져야 합니다.',
         percentThatFailThis: '10%',
       },
     )
@@ -846,8 +846,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     warnings.push(
       {
         id: 'extreme-statistic-without-low',
-        directText: 'This creature has an extreme statistic, but no terrible statistics and few low ones.',
-        reasoningQuote: 'Statistics should be balanced overall. That means if you\'re giving a creature an extreme statistic, it should have some low or terrible statistics to compensate. (unless it\'s high-level)',
+        directText: '이 크리쳐는 극단 수치는 있지만 끔찍함 수치가 없고 낮음 수치도 거의 없습니다.',
+        reasoningQuote: '수치는 전반적으로 균형을 이뤄야 합니다. 극단 수치를 가진 크리쳐는 이를 보완할 낮음 또는 끔찍함 수치도 가져야 합니다. (고레벨은 예외)',
         percentThatFailThis: '5%',
       },
     )
@@ -858,8 +858,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     warnings.push(
       {
         id: 'all-high-defenses',
-        directText: `All four of this creature's defenses are high (AC > ${TABLES.AC[level]['Moderate']}, saves > ${TABLES.SAVES[level]['Moderate']}).`,
-        reasoningQuote: 'Almost no creature has great defenses in all areas, and such creatures often result in frustrating fights.',
+        directText: `이 크리쳐의 방어 수치 4개가 모두 높음 수준입니다 (AC > ${TABLES.AC[level]['Moderate']}, 내성 > ${TABLES.SAVES[level]['Moderate']}).`,
+        reasoningQuote: '모든 분야에서 뛰어난 방어를 가진 크리쳐는 거의 없으며, 이런 크리쳐는 자주 답답한 전투를 만듭니다.',
         percentThatFailThis: '0.3%',
       },
     )
@@ -870,8 +870,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     warnings.push(
       {
         id: 'extreme-ac-at-low-level',
-        directText: `This low-level creature's AC is Extreme (AC near ${TABLES.AC[level]['Extreme']}).`,
-        reasoningQuote: 'Creatures with an extreme AC at lower levels can make for frustrating foes that require exceptionally high rolls to hit',
+        directText: `이 저레벨 크리쳐의 AC가 극단 수준입니다 (AC가 ${TABLES.AC[level]['Extreme']} 근처).`,
+        reasoningQuote: '저레벨에서 극단 AC를 가진 크리쳐는 명중을 위해 매우 높은 굴림이 필요해 답답한 적이 됩니다.',
         percentThatFailThis: '3%', // of low-level creatures.  btw, 0 in Starfinder!
       },
     )
@@ -882,8 +882,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     warnings.push(
       {
         id: 'more-than-one-extreme-save',
-        directText: `This creature has more than one extreme save (${TABLES.SAVES[level]['Extreme']} is extreme).`,
-        reasoningQuote: 'Almost no creature should have more than one extreme save, even at high levels.',
+        directText: `이 크리쳐는 극단 내성을 둘 이상 가집니다 (${TABLES.SAVES[level]['Extreme']} 이상이 극단).`,
+        reasoningQuote: '고레벨이라도 극단 내성을 둘 이상 가지는 크리쳐는 거의 없어야 합니다.',
         percentThatFailThis: '0.2%',
       },
     )
@@ -894,8 +894,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     warnings.push(
       {
         id: 'three-high-defenses-no-low',
-        directText: `This creature has three high defenses and no low defense (low AC would be ${TABLES.AC[level]['Low']}, low save would be ${TABLES.SAVES[level]['Low']}).`,
-        reasoningQuote: 'Statistics should be balanced overall. Almost no creature has great defenses in all areas, and such creatures often result in frustrating fights.',
+        directText: `이 크리쳐는 높음 방어가 셋이고 낮음 방어가 없습니다 (낮음 AC: ${TABLES.AC[level]['Low']}, 낮음 내성: ${TABLES.SAVES[level]['Low']}).`,
+        reasoningQuote: '수치는 전반적으로 균형을 이뤄야 합니다. 모든 분야에서 뛰어난 방어를 가진 크리쳐는 거의 없으며, 이런 크리쳐는 자주 답답한 전투를 만듭니다.',
         percentThatFailThis: '1%',
       },
     )
@@ -922,8 +922,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     warnings.push(
       {
         id: 'high-ac-and-hp',
-        directText: `This creature has very high AC (${npc.system.attributes.ac.value} > ${TABLES.AC[level]['Moderate']}) and HP (${npc.system.attributes.hp.max} > ${TABLES.HP[level]['Moderate']}), one of them extreme.`,
-        reasoningQuote: 'Almost no creature has great defenses in all areas, and such creatures often result in frustrating fights. You don\'t want a creature with extreme AC to have high HP too.',
+        directText: `이 크리쳐는 AC(${npc.system.attributes.ac.value} > ${TABLES.AC[level]['Moderate']})와 HP(${npc.system.attributes.hp.max} > ${TABLES.HP[level]['Moderate']})가 모두 매우 높고, 하나는 극단 수준입니다.`,
+        reasoningQuote: '모든 분야에서 뛰어난 방어를 가진 크리쳐는 거의 없으며, 이런 크리쳐는 자주 답답한 전투를 만듭니다. 극단 AC를 가진 크리쳐가 높은 HP까지 가져서는 안 됩니다.',
         percentThatFailThis: '1%',
       },
     )
@@ -934,8 +934,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     warnings.push(
       {
         id: 'broad-resistance-and-high-hp',
-        directText: `This creature has a broad resistance and its HP is high (${npc.system.attributes.hp.max} > ${TABLES.HP[level]['Moderate']}).`,
-        reasoningQuote: 'A creature with a resistance, especially a broad resistance or a physical resistance, usually has fewer HP.',
+        directText: `이 크리쳐는 광범위 저항을 가지면서 HP도 높음 수준입니다 (${npc.system.attributes.hp.max} > ${TABLES.HP[level]['Moderate']}).`,
+        reasoningQuote: '저항을 가진 크리쳐, 특히 광범위 저항이나 물리 저항을 가진 크리쳐는 보통 더 적은 HP를 가집니다.',
         percentThatFailThis: '2%', // of creatures with High+ HP
       },
     )
@@ -950,8 +950,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     warnings.push(
       {
         id: 'fly-speed-at-low-level',
-        directText: 'This low-level creature has a fly speed and a ranged attack.',
-        reasoningQuote: 'While you can give your creature a fly Speed at those low levels, it\'s better to wait until around 7th level (when PCs gain access to fly) to give your creature a fly Speed if it also has ranged attacks or another way to harry the PCs from a distance indefinitely.',
+        directText: '이 저레벨 크리쳐는 비행 속도와 원거리 공격을 모두 가집니다.',
+        reasoningQuote: '저레벨에서도 비행 속도를 줄 수는 있지만, 크리쳐가 원거리 공격이나 PC를 무한히 견제할 수단도 함께 가진다면 PC가 비행 주문에 접근할 수 있는 7레벨 무렵까지 기다리는 것이 좋습니다.',
         percentThatFailThis: '20%', // of low-level creatures with a ranged attack
       },
     )
@@ -966,8 +966,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
     warnings.push(
       {
         id: 'fly-speed-at-low-level',
-        directText: 'This very-low-level creature has a fly speed and a ranged attack.',
-        reasoningQuote: 'it\'s better to wait until around 3rd level (when PCs have enough feats to support ranged attacks and access to items like jump jets and jet packs) to give your creature a fly Speed if it also has ranged attacks or another way to harry the PCs from a distance indefinitely.',
+        directText: '이 매우 저레벨 크리쳐는 비행 속도와 원거리 공격을 모두 가집니다.',
+        reasoningQuote: '크리쳐가 원거리 공격이나 PC를 무한히 견제할 수단도 함께 가진다면, PC가 원거리 공격용 재주와 점프 제트·제트 팩 같은 아이템에 접근할 수 있는 3레벨 무렵까지 비행 속도를 부여하지 않는 것이 좋습니다.',
         percentThatFailThis: '35%', // of very-low-level creatures with a ranged attack
       },
     )
@@ -982,8 +982,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
       warnings.push(
         {
           id: `high-attack-and-damage`,
-          directText: `This creature has an attack with extreme attack bonus and high damage, or vice versa.  Usually if one of these is extreme, the other is moderate or low.`,
-          reasoningQuote: 'You might use a lower category if the creature has better accuracy, or a higher category if its accuracy is lower. A creature that\'s meant to be highly damaging uses the extreme damage values, but might then have a moderate attack bonus.',
+          directText: `이 크리쳐는 극단 명중 보너스 + 높음 피해(또는 그 반대) 공격을 가집니다. 보통 한쪽이 극단이면 다른 쪽은 보통이나 낮음 수준이어야 합니다.`,
+          reasoningQuote: '정확도가 더 좋으면 한 단계 낮은 분류, 더 낮으면 한 단계 높은 분류를 사용할 수 있습니다. 피해 중심 크리쳐는 극단 피해 값을 쓰지만, 그 경우 명중 보너스는 보통 수준으로 잡습니다.',
           percentThatFailThis: '1.5%',
         },
       )
@@ -1002,8 +1002,8 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
           warnings.push(
             {
               id: 'agile-strike-with-extreme-damage',
-              directText: 'This creature has an agile strike with extreme damage.',
-              reasoningQuote: 'A creature that\'s meant to be primarily a melee threat uses high damage for its melee Strikes, or moderate for melee Strikes that have the agile trait.',
+              directText: '이 크리쳐는 극단 피해를 가진 민첩(agile) 타격이 있습니다.',
+              reasoningQuote: '주로 근접 위협이 되는 크리쳐는 근접 타격에 높음 피해를 쓰고, agile 특성이 있는 근접 타격은 보통 피해를 씁니다.',
               percentThatFailThis: '0.2%', // of creatures with agile strikes, level 2+
             },
           )
@@ -1013,9 +1013,9 @@ const judgeNpcStatisticsByGuidelines = (npc, template) => {
           warnings.push(
             {
               id: 'ranged-strike-with-extreme-damage',
-              directText: 'This creature has a ranged strike with extreme damage.',
-              reasoningQuote: 'A creature that\'s meant to be primarily a melee threat uses high damage for its melee Strikes, or moderate for melee Strikes that have the agile trait. ' +
-                'Ranged attacks more typically use the moderate value, or even low.',
+              directText: '이 크리쳐는 극단 피해를 가진 원거리 타격이 있습니다.',
+              reasoningQuote: '주로 근접 위협이 되는 크리쳐는 근접 타격에 높음 피해를 쓰고, agile 특성이 있는 근접 타격은 보통 피해를 씁니다. ' +
+                '원거리 공격은 보통 또는 낮음 수치를 더 자주 사용합니다.',
               percentThatFailThis: '0.4%', // of creatures with ranged strikes, level 2+
             },
           )
@@ -1256,71 +1256,70 @@ const refreshWarningsElement = (html, warnings) => {
 
 const registerSettings = () => {
   game.settings.register(MODULE_ID, 'toggle-on', {
-    name: `Toggle on/off`,
-    hint: `This can also be toggled directly within NPC sheets (top right corner).`,
+    name: `수치 표시 켜기/끄기`,
+    hint: `NPC 시트 우측 상단에서도 직접 켜고 끌 수 있습니다.`,
     scope: 'client',
     config: true,
     type: Boolean,
     default: false,
   })
   game.settings.register(MODULE_ID, 'mark-with-colors', {
-    name: `Mark with colors`,
-    hint: `Red, orange, yellow, green, blue - to match Terrible, Low, Moderate, High, Extreme.`,
+    name: `색상으로 표시`,
+    hint: `빨강, 주황, 노랑, 초록, 파랑 — 끔찍함/낮음/보통/높음/극단에 대응됩니다.`,
     scope: 'client',
     config: true,
     type: Boolean,
     default: true,
   })
   game.settings.register(MODULE_ID, 'mark-with-borders', {
-    name: `Mark with borders`,
-    hint: `Inset, Groove, Dotted, Dashed, Solid - to match Terrible, Low, Moderate, High, Extreme.`,
+    name: `테두리로 표시`,
+    hint: `Inset, Groove, 점선, 파선, 실선 — 끔찍함/낮음/보통/높음/극단에 대응됩니다.`,
     scope: 'client',
     config: true,
     type: Boolean,
     default: false,
   })
   game.settings.register(MODULE_ID, 'pf2e-hud-integration', {
-    name: `PF2e HUD integration`,
-    hint: `Integration with the PF2e HUD module.`,
+    name: `PF2e HUD 연동`,
+    hint: `PF2e HUD 모듈과의 연동 방식을 설정합니다.`,
     scope: 'client',
     config: true,
     type: String,
     choices: {
-      'disabled': 'Disabled',
-      'shadows': 'Colorize shadows around icons and text (if "Mark with colors" is enabled)',
-      'color': `Colorize text, and possibly icons, and possibly borders`,
+      'disabled': '비활성',
+      'shadows': '아이콘과 텍스트 주위에 그림자 색상 적용 ("색상으로 표시"가 켜진 경우)',
+      'color': `텍스트와 아이콘, 테두리에 색상 적용`,
     },
     default: 'shadows',
   })
   game.settings.register(MODULE_ID, 'treat-broad-iwr-as-more-important', {
-    name: `Treat broad weaknesses/resistances as higher`,
-    hint: `E.g. will mark "resistance 5 to physical" as if it was "resistance 10 to bludgeoning" 
-    (often High/Extreme instead of Low/Terrible).  This is an odd exception to include, but it helps identify
-     when a creature is unusually resistant/weak, since these "broad" IWR are much more impactful and are always
-      expected to have a low/terrible statistic.  Applies only to "physical" and "all".`,
+    name: `광범위 약점/저항을 더 높게 취급`,
+    hint: `예: "물리 저항 5"를 "타격 저항 10"인 것처럼 표시합니다 (보통 낮음/끔찍함 대신 높음/극단으로 표시).
+    "광범위" 약점/저항이 훨씬 강력하고 보통은 낮음/끔찍함 수준이 일반적이므로, 비정상적으로 강하거나 약한 크리쳐를 식별하기 좋습니다.
+    "physical"과 "all"에만 적용됩니다.`,
     scope: 'client',
     config: true,
     type: Boolean,
     default: true,
   })
   game.settings.register(MODULE_ID, 'enable-detailed-statistic-tooltips', {
-    name: `Enabled detailed statistic tooltips`,
-    hint: `Hovering over colored statistics will show you a tooltip that includes context for why this scale value was assigned.`,
+    name: `상세 수치 툴팁 활성화`,
+    hint: `색상 표시된 수치 위에 마우스를 올리면 어떤 기준으로 분류되었는지 설명하는 툴팁이 표시됩니다.`,
     scope: 'client',
     config: true,
     type: Boolean,
     default: true,
   })
   game.settings.register(MODULE_ID, 'warnings-mode', {
-    name: `Warn about guideline-breaking statistics`,
-    hint: `Warnings are shown next to the button, in NPC sheets that e.g. have too many extreme statistics.`,
+    name: `가이드라인 위반 수치 경고`,
+    hint: `극단 수치가 너무 많은 등 비정상적인 NPC 시트에서 버튼 옆에 경고가 표시됩니다.`,
     scope: 'client',
     config: true,
     type: String,
     choices: {
-      'disabled': 'Disabled',
-      'full': 'Fully enabled',
-      'atheist': 'Yes, except don\'t warn about missing Holy and Unholy traits pre-remaster',
+      'disabled': '비활성',
+      'full': '전체 활성',
+      'atheist': '활성 (단, Remaster 이전 크리쳐의 Holy/Unholy 특성 누락 경고는 생략)',
     },
     default: 'full',
   })

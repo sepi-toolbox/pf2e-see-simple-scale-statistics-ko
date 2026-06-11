@@ -1,0 +1,38 @@
+{
+  "pf2e-see-simple-scale-statistics": {
+    "ToggleButton": "수치 표시",
+    "ScaleWord": {
+      "Terrible": "끔찍함",
+      "Low": "낮음",
+      "Moderate": "보통",
+      "High": "높음",
+      "Extreme": "극단"
+    },
+    "StatisticTooltip": {
+      "StatisticType": {
+        "ac": "AC",
+        "hp": "HP",
+        "perception": "지각",
+        "fortitude": "인내",
+        "reflex": "반사",
+        "will": "의지",
+        "str": "근력",
+        "dex": "민첩",
+        "con": "건강",
+        "int": "지능",
+        "wis": "지혜",
+        "cha": "매력",
+        "skill": "기술",
+        "weakness": "약점",
+        "resistance": "저항",
+        "strike_attack": "타격 명중 보너스",
+        "strike_damage": "타격 피해",
+        "spell_attack": "주문 명중 보너스",
+        "spell_dc": "주문 DC"
+      },
+      "v_n_is_considered_sw_d_above_rv": "{value} {name}은(는) {scaleWord}으로 분류됩니다 ({referenceValue}보다 {delta} 높음)",
+      "v_n_is_considered_exactly_sw": "{value} {name}은(는) 정확히 {scaleWord} 수준입니다",
+      "v_n_is_considered_sw_d_below_rv": "{value} {name}은(는) {scaleWord}으로 분류됩니다 ({referenceValue}보다 {delta} 낮음)"
+    }
+  }
+}
